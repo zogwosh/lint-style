@@ -1,6 +1,5 @@
 import type { Linter } from 'eslint'
 import { commonRules, createCommonConfig } from './common.js'
-import { preferBufferIsBuffer } from './rules/prefer-buffer-is-buffer.js'
 import {
   ALL_FILES,
   PACKAGE_VERSION,
@@ -17,7 +16,19 @@ export function createNodeConfig(options: StyleOptions = {}): Linter.Config[] {
       name: 'lint-style/node',
       files,
       rules: {
-        'lint-style/prefer-buffer-is-buffer': 'error',
+        'no-restricted-syntax': [
+          'error',
+          {
+            selector: "BinaryExpression[operator='instanceof'][right.name='Buffer']",
+            message: 'Use `Buffer.isBuffer()` instead of `instanceof Buffer`.',
+          },
+        ],
+        'unicorn/consistent-assert': 'error',
+        'unicorn/no-new-buffer': 'error',
+        'unicorn/no-process-exit': 'error',
+        'unicorn/prefer-module': 'error',
+        'unicorn/prefer-node-protocol': 'error',
+        'unicorn/prefer-top-level-await': 'error',
       },
     },
   ]
@@ -40,7 +51,6 @@ export const nodePlugin: LintStylePlugin = {
   },
   rules: {
     ...commonRules,
-    'prefer-buffer-is-buffer': preferBufferIsBuffer,
   },
   configs: {
     recommended: createNodeConfig(),

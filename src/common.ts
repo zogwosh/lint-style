@@ -1,9 +1,6 @@
 import type { ESLint, Linter, Rule } from 'eslint'
+import eslintPluginUnicorn from 'eslint-plugin-unicorn'
 import tseslint from 'typescript-eslint'
-import { noPrimitiveInstanceof } from './rules/no-primitive-instanceof.js'
-import { preferArrayIsArray } from './rules/prefer-array-is-array.js'
-import { preferBufferIsBuffer } from './rules/prefer-buffer-is-buffer.js'
-import { preferErrorIsError } from './rules/prefer-error-is-error.js'
 import {
   ALL_FILES,
   PACKAGE_VERSION,
@@ -12,22 +9,7 @@ import {
   type StyleOptions,
 } from './types.js'
 
-export const commonRules: Record<string, Rule.RuleModule> = {
-  'no-primitive-instanceof': noPrimitiveInstanceof,
-  'prefer-array-is-array': preferArrayIsArray,
-  'prefer-error-is-error': preferErrorIsError,
-}
-
-export const lintStyleRulesPlugin: ESLint.Plugin = {
-  meta: {
-    name: 'lint-style',
-    version: PACKAGE_VERSION,
-  },
-  rules: {
-    ...commonRules,
-    'prefer-buffer-is-buffer': preferBufferIsBuffer,
-  },
-}
+export const commonRules: Record<string, Rule.RuleModule> = {}
 
 function filterTsFiles(files: string[]): string[] {
   return files.filter((pattern) => {
@@ -57,23 +39,25 @@ export function createCommonConfig(options: StyleOptions = {}): Linter.Config[] 
       name: 'lint-style/common',
       files,
       plugins: {
-        'lint-style': lintStyleRulesPlugin,
+        unicorn: eslintPluginUnicorn as unknown as ESLint.Plugin,
       },
       rules: {
         'default-case-last': 'error',
+        'eqeqeq': ['error', 'always'],
+        'max-depth': ['error', 4],
         'no-fallthrough': 'error',
-        'no-restricted-globals': [
-          'error',
-          {
-            name: 'isNaN',
-            message: 'Use `Number.isNaN()` instead of global `isNaN()`.',
-          },
-          {
-            name: 'isFinite',
-            message: 'Use `Number.isFinite()` instead of global `isFinite()`.',
-          },
-        ],
+        'no-implicit-coercion': 'error',
+        'no-new-native-nonconstructor': 'error',
+        'no-shadow-restricted-names': 'error',
         'no-ternary': 'error',
+        'no-var': 'error',
+        'no-void': ['error', { allowAsStatement: true }],
+        'prefer-const': 'error',
+        'prefer-exponentiation-operator': 'error',
+        'prefer-object-has-own': 'error',
+        'prefer-rest-params': 'error',
+        'prefer-spread': 'error',
+        'preserve-caught-error': 'error',
         'use-isnan': [
           'error',
           {
@@ -87,9 +71,82 @@ export function createCommonConfig(options: StyleOptions = {}): Linter.Config[] 
             requireStringLiterals: true,
           },
         ],
-        'lint-style/no-primitive-instanceof': 'error',
-        'lint-style/prefer-array-is-array': 'error',
-        'lint-style/prefer-error-is-error': 'error',
+        'unicorn/consistent-function-scoping': 'error',
+        'unicorn/error-message': 'error',
+        'unicorn/logical-assignment-operators': 'error',
+        'unicorn/new-for-builtins': 'error',
+        'unicorn/no-abusive-eslint-disable': 'error',
+        'unicorn/no-array-callback-reference': 'error',
+        'unicorn/no-array-reduce': 'error',
+        'unicorn/no-array-reverse': 'error',
+        'unicorn/no-array-sort': 'error',
+        'unicorn/no-await-expression-member': 'error',
+        'unicorn/no-await-in-promise-methods': 'error',
+        'unicorn/no-empty-file': 'error',
+        'unicorn/no-for-each': 'error',
+        'unicorn/no-for-loop': 'error',
+        'unicorn/no-instanceof-builtins': 'error',
+        'unicorn/no-invalid-fetch-options': 'error',
+        'unicorn/no-lonely-if': 'error',
+        'unicorn/no-negated-condition': 'error',
+        'unicorn/no-new-array': 'error',
+        'unicorn/no-object-as-default-parameter': 'error',
+        'unicorn/no-single-promise-in-promise-methods': 'error',
+        'unicorn/no-typeof-undefined': 'error',
+        'unicorn/no-unnecessary-await': 'error',
+        'unicorn/no-useless-else': 'error',
+        'unicorn/no-useless-undefined': 'error',
+        'unicorn/no-using-resource-escape': 'error',
+        'unicorn/prefer-abort-signal-any': 'error',
+        'unicorn/prefer-abort-signal-timeout': 'error',
+        'unicorn/prefer-array-find': 'error',
+        'unicorn/prefer-array-flat': 'error',
+        'unicorn/prefer-array-flat-map': 'error',
+        'unicorn/prefer-array-from-async': 'error',
+        'unicorn/prefer-array-some': 'error',
+        'unicorn/prefer-at': 'error',
+        'unicorn/prefer-bigint-literals': 'error',
+        'unicorn/prefer-class-fields': 'error',
+        'unicorn/prefer-code-point': 'error',
+        'unicorn/prefer-continue': 'error',
+        'unicorn/prefer-date-now': 'error',
+        'unicorn/prefer-default-parameters': 'error',
+        'unicorn/prefer-early-return': 'error',
+        'unicorn/prefer-error-is-error': 'error',
+        'unicorn/prefer-event-target': 'error',
+        'unicorn/prefer-export-from': 'error',
+        'unicorn/prefer-group-by': 'error',
+        'unicorn/prefer-includes': 'error',
+        'unicorn/prefer-iterator-helpers': 'error',
+        'unicorn/prefer-math-trunc': 'error',
+        'unicorn/prefer-modern-math-apis': 'error',
+        'unicorn/prefer-negative-index': 'error',
+        'unicorn/prefer-number-properties': 'error',
+        'unicorn/prefer-object-from-entries': 'error',
+        'unicorn/prefer-optional-catch-binding': 'error',
+        'unicorn/prefer-private-class-fields': 'error',
+        'unicorn/prefer-promise-try': 'error',
+        'unicorn/prefer-promise-with-resolvers': 'error',
+        'unicorn/prefer-regexp-test': 'error',
+        'unicorn/prefer-response-static-json': 'error',
+        'unicorn/prefer-set-has': 'error',
+        'unicorn/prefer-set-methods': 'error',
+        'unicorn/prefer-set-size': 'error',
+        'unicorn/prefer-spread': 'error',
+        'unicorn/prefer-string-match-all': 'error',
+        'unicorn/prefer-string-raw': 'error',
+        'unicorn/prefer-string-replace-all': 'error',
+        'unicorn/prefer-string-slice': 'error',
+        'unicorn/prefer-string-starts-ends-with': 'error',
+        'unicorn/prefer-string-trim-start-end': 'error',
+        'unicorn/prefer-structured-clone': 'error',
+        'unicorn/prefer-type-error': 'error',
+        'unicorn/prefer-url-can-parse': 'error',
+        'unicorn/prefer-url-href': 'error',
+        'unicorn/prefer-url-search-parameters': 'error',
+        'unicorn/require-array-sort-compare': 'error',
+        'unicorn/require-text-decoder-streaming': 'error',
+        'unicorn/throw-new-error': 'error',
       },
     },
   ]
@@ -106,6 +163,16 @@ export function createCommonConfig(options: StyleOptions = {}): Linter.Config[] 
         '@typescript-eslint': tseslint.plugin as ESLint.Plugin,
       },
       rules: {
+        '@typescript-eslint/consistent-type-imports': 'error',
+        '@typescript-eslint/no-floating-promises': 'error',
+        '@typescript-eslint/no-misused-promises': 'error',
+        '@typescript-eslint/no-unnecessary-condition': 'error',
+        '@typescript-eslint/prefer-find': 'error',
+        '@typescript-eslint/prefer-for-of': 'error',
+        '@typescript-eslint/prefer-includes': 'error',
+        '@typescript-eslint/prefer-nullish-coalescing': 'error',
+        '@typescript-eslint/prefer-optional-chain': 'error',
+        '@typescript-eslint/prefer-string-starts-ends-with': 'error',
         '@typescript-eslint/strict-boolean-expressions': [
           'error',
           {
@@ -126,6 +193,10 @@ export function createCommonConfig(options: StyleOptions = {}): Linter.Config[] 
             requireDefaultForNonUnion: true,
           },
         ],
+        'unicorn/no-for-loop': 'off',
+        'unicorn/prefer-array-find': 'off',
+        'unicorn/prefer-includes': 'off',
+        'unicorn/prefer-string-starts-ends-with': 'off',
       },
     })
   }

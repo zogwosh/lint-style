@@ -15,7 +15,52 @@ export function createBrowserConfig(options: StyleOptions = {}): Linter.Config[]
     {
       name: 'lint-style/browser',
       files,
-      rules: {},
+      rules: {
+        'no-restricted-globals': [
+          'error',
+          {
+            name: 'XMLHttpRequest',
+            message: 'Use `fetch()` instead of `XMLHttpRequest`.',
+          },
+          {
+            name: 'alert',
+            message: 'Use a native `<dialog>` element instead of `alert()`.',
+          },
+          {
+            name: 'confirm',
+            message: 'Use a native `<dialog>` element instead of `confirm()`.',
+          },
+          {
+            name: 'prompt',
+            message: 'Use a native `<dialog>` element instead of `prompt()`.',
+          },
+        ],
+        'no-restricted-syntax': [
+          'error',
+          {
+            selector: "CallExpression[callee.type='MemberExpression'][callee.object.name='document'][callee.property.name='execCommand']",
+            message: 'Use the Clipboard API (`navigator.clipboard`) instead of deprecated `document.execCommand()`.',
+          },
+        ],
+        'unicorn/dom-node-dataset': 'error',
+        'unicorn/no-document-cookie': 'error',
+        'unicorn/no-invalid-remove-event-listener': 'error',
+        'unicorn/prefer-add-event-listener': 'error',
+        'unicorn/prefer-blob-reading-methods': 'error',
+        'unicorn/prefer-classlist-toggle': 'error',
+        'unicorn/prefer-dom-node-append': 'error',
+        'unicorn/prefer-dom-node-remove': 'error',
+        'unicorn/prefer-dom-node-replace-children': 'error',
+        'unicorn/prefer-dom-node-text-content': 'error',
+        'unicorn/prefer-global-this': 'error',
+        'unicorn/prefer-keyboard-event-key': 'error',
+        'unicorn/prefer-location-assign': 'error',
+        'unicorn/prefer-modern-dom-apis': 'error',
+        'unicorn/prefer-observer-apis': 'error',
+        'unicorn/prefer-query-selector': 'error',
+        'unicorn/prefer-toggle-attribute': 'error',
+        'unicorn/require-passive-events': 'error',
+      },
     },
   ]
 

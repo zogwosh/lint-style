@@ -1,6 +1,6 @@
 # lint-style
 
-基于 **ESLint v10 Flat Config** 的单包多入口插件库，区分 **通用（common）**、**Node.js（node）** 和 **浏览器（browser）** 三个环境，支持 TypeScript 类型感知校验。
+基于 **ESLint v10 Flat Config** 的单包多入口配置预设库，区分 **通用（common）**、**Node.js（node）** 和 **浏览器（browser）** 三个环境，组合 ESLint 核心规则、`eslint-plugin-unicorn` 现代语法规则与 `typescript-eslint` 类型感知校验。
 
 ## 入口结构
 
@@ -11,15 +11,22 @@
 
 ## 内置规则
 
-- `no-ternary`（通用层）：完全禁止所有三元表达式（`a ? b : c`）。
-- `default-case-last` / `no-fallthrough`（通用层）：要求 `default` 位于最后，禁止 `case` 意外穿透。
-- `use-isnan` / `valid-typeof` / 禁用全局 `isNaN`、`isFinite`（通用层）：强制使用 `Number.isNaN()`、`Number.isFinite()`，防止 `typeof` 拼写错误与 `=== NaN`。
-- `lint-style/prefer-error-is-error`（通用层，自动修复）：判断基类 `Error` 时强制使用 `Error.isError()`，禁止 `instanceof Error`、`Object.prototype.toString.call(x) === '[object Error]'`、`.constructor === Error` 等写法，同时禁止内置 Error 子类误调 `.isError()`（如 `TypeError.isError(x)`）；放行所有具体子类的 `instanceof` 判断（如 `TypeError`、`ZodError`、自定义 `Error` 子类）。
-- `lint-style/prefer-array-is-array`（通用层，自动修复）：判断数组强制使用 `Array.isArray()`，禁止 `instanceof Array`、`toString`、`.constructor` 等旧写法。
-- `lint-style/no-primitive-instanceof`（通用层，自动修复）：禁止 `instanceof String / Number / Boolean / Symbol / BigInt / Function`，强制改用 `typeof`。
-- `lint-style/prefer-buffer-is-buffer`（**Node 层专属**，自动修复）：强制使用 `Buffer.isBuffer()`，禁止 `instanceof Buffer` 等写法。
-- `@typescript-eslint/strict-boolean-expressions`（通用层 TypeScript，基于 `projectService: true`）：强制 `if` / `while` / `for` 条件及 `&&` / `||` 左侧只能使用纯 `boolean` 值（禁止字符串、数字、可空对象等隐式真值转换）。
-- `@typescript-eslint/switch-exhaustiveness-check`（通用层 TypeScript）：强制 `switch` 穷尽联合类型的所有具体分支（即使写了 `default` 也不允许漏写 `case`），对非联合类型强制要求 `default` 分支。
+- **通用基础与安全（ESLint 核心）**：
+  - `no-ternary` / `eqeqeq` / `no-shadow-restricted-names` / `no-void`（放行语句级 `void expr;`）：禁止三元表达式，强制严格相等 `===` / `!==`，禁止遮蔽受限名与表达式级 `void 0`。
+  - `default-case-last` / `no-fallthrough` / `max-depth`（最大 4 层）/ `use-isnan` / `valid-typeof`：规范控制流、`switch` 分支与 `NaN` / `typeof` 检查。
+  - `no-implicit-coercion` / `no-var` / `prefer-const` / `prefer-rest-params` / `prefer-spread` / `prefer-exponentiation-operator` / `prefer-object-has-own` / `no-new-native-nonconstructor` / `preserve-caught-error`：强制现代 ES 语法与错误链 `{ cause }` 保留。
+- **通用现代语法（`eslint-plugin-unicorn`）**：
+  - 类型与判空：`unicorn/no-instanceof-builtins`、`unicorn/no-typeof-undefined`、`unicorn/prefer-error-is-error`、`unicorn/prefer-number-properties`。
+  - 控制流、异步与健壮性：`unicorn/consistent-function-scoping`、`unicorn/error-message`、`unicorn/new-for-builtins`、`unicorn/no-await-expression-member`、`unicorn/no-await-in-promise-methods`、`unicorn/no-invalid-fetch-options`、`unicorn/no-lonely-if`、`unicorn/no-negated-condition`、`unicorn/no-object-as-default-parameter`、`unicorn/no-single-promise-in-promise-methods`、`unicorn/no-unnecessary-await`、`unicorn/no-useless-else`、`unicorn/no-using-resource-escape`、`unicorn/prefer-continue`、`unicorn/prefer-default-parameters`、`unicorn/prefer-early-return`、`unicorn/prefer-type-error`、`unicorn/require-text-decoder-streaming`、`unicorn/throw-new-error`、`unicorn/no-useless-undefined`、`unicorn/no-empty-file`、`unicorn/no-abusive-eslint-disable`。
+  - 现代 API 与数组：`unicorn/logical-assignment-operators`、`unicorn/no-array-callback-reference`、`unicorn/no-array-reduce`、`unicorn/no-array-reverse`、`unicorn/no-array-sort`、`unicorn/no-for-each`、`unicorn/no-for-loop`、`unicorn/no-new-array`、`unicorn/prefer-abort-signal-any`、`unicorn/prefer-abort-signal-timeout`、`unicorn/prefer-array-find`、`unicorn/prefer-array-flat`、`unicorn/prefer-array-flat-map`、`unicorn/prefer-array-from-async`、`unicorn/prefer-array-some`、`unicorn/prefer-at`、`unicorn/prefer-bigint-literals`、`unicorn/prefer-class-fields`、`unicorn/prefer-code-point`、`unicorn/prefer-date-now`、`unicorn/prefer-event-target`、`unicorn/prefer-export-from`、`unicorn/prefer-group-by`、`unicorn/prefer-includes`、`unicorn/prefer-iterator-helpers`、`unicorn/prefer-math-trunc`、`unicorn/prefer-modern-math-apis`、`unicorn/prefer-negative-index`、`unicorn/prefer-object-from-entries`、`unicorn/prefer-optional-catch-binding`、`unicorn/prefer-private-class-fields`、`unicorn/prefer-promise-try`、`unicorn/prefer-promise-with-resolvers`、`unicorn/prefer-regexp-test`、`unicorn/prefer-response-static-json`、`unicorn/prefer-set-has`、`unicorn/prefer-set-methods`、`unicorn/prefer-set-size`、`unicorn/prefer-spread`、`unicorn/prefer-string-match-all`、`unicorn/prefer-string-raw`、`unicorn/prefer-string-replace-all`、`unicorn/prefer-string-slice`、`unicorn/prefer-string-starts-ends-with`、`unicorn/prefer-string-trim-start-end`、`unicorn/prefer-structured-clone`、`unicorn/prefer-url-can-parse`、`unicorn/prefer-url-href`、`unicorn/prefer-url-search-parameters`、`unicorn/require-array-sort-compare`。
+- **Node.js 专属（`lint-style/node`）**：
+  - `no-restricted-syntax`：禁止 `instanceof Buffer`，要求使用 `Buffer.isBuffer()`。
+  - `unicorn/consistent-assert` / `unicorn/no-new-buffer` / `unicorn/no-process-exit` / `unicorn/prefer-module` / `unicorn/prefer-node-protocol` / `unicorn/prefer-top-level-await`：规范 Node 断言、Buffer 构造、ESM、`node:` 协议与顶层 `await`。
+- **浏览器专属（`lint-style/browser`）**：
+  - `no-restricted-globals` / `no-restricted-syntax`：禁用 `XMLHttpRequest`（改用 `fetch()`）、`alert`/`confirm`/`prompt`（改用 `<dialog>`）、`document.execCommand`（改用 `navigator.clipboard`）。
+  - `unicorn/dom-node-dataset` / `unicorn/no-document-cookie` / `unicorn/prefer-global-this` / `unicorn/prefer-add-event-listener` / `unicorn/require-passive-events` / `unicorn/no-invalid-remove-event-listener` / `unicorn/prefer-query-selector` / `unicorn/prefer-blob-reading-methods` / `unicorn/prefer-classlist-toggle` / `unicorn/prefer-dom-node-append` / `unicorn/prefer-dom-node-remove` / `unicorn/prefer-dom-node-replace-children` / `unicorn/prefer-dom-node-text-content` / `unicorn/prefer-keyboard-event-key` / `unicorn/prefer-location-assign` / `unicorn/prefer-modern-dom-apis` / `unicorn/prefer-observer-apis` / `unicorn/prefer-toggle-attribute`：强制现代 DOM / Observer / Web API 与事件规范。
+- **TypeScript 类型感知（`lint-style/common/typescript`，基于 `projectService: true`）**：
+  - `@typescript-eslint/consistent-type-imports` / `no-floating-promises` / `no-misused-promises` / `no-unnecessary-condition` / `prefer-nullish-coalescing` / `prefer-optional-chain` / `prefer-includes` / `prefer-string-starts-ends-with` / `prefer-find` / `prefer-for-of` / `strict-boolean-expressions` / `switch-exhaustiveness-check`。
 
 ## 消费者引入方式
 
@@ -48,6 +55,6 @@ export default defineConfig([
 ```bash
 pnpm run build      # 编译 dist/ 与 .d.ts
 pnpm run typecheck  # TypeScript 类型检查
-pnpm run test       # 运行 Vitest 骨架测试
+pnpm run test       # 运行 Vitest 测试
 pnpm run lint       # 运行 ESLint 自检
 ```

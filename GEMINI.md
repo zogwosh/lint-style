@@ -1,0 +1,3 @@
+- 介绍 lint 规则、配置项或 API 时，不要只列名字，要说明作用并附简短改前/改后示例。
+- 本项目定位为纯配置预设，优先使用 ESLint / typescript-eslint / eslint-plugin-unicorn / no-restricted-syntax，不手写自定义 AST 规则。
+- 目标运行环境为 Node LTS 与 ESNext：积极开启 ES2023–2025 及现代 Web 标准规则（如 `URL.canParse`、`AbortSignal`、`Response.json`），暂不开启尚未普及的前沿提案（如 `Temporal`）。
