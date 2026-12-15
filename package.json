@@ -31,7 +31,9 @@
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
+    "prelint": "pnpm run build",
     "test": "vitest run",
+    "prepack": "pnpm run build",
     "prepublishOnly": "pnpm run build && pnpm run test && pnpm run lint"
   },
   "keywords": [
@@ -43,7 +45,7 @@
   ],
   "license": "MIT",
   "engines": {
-    "node": ">=26.0.0"
+    "node": ">=22.13.0"
   },
   "peerDependencies": {
     "eslint": "^10.0.0"
