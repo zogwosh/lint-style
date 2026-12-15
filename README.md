@@ -50,6 +50,55 @@ export default defineConfig([
 ])
 ```
 
+## TypeScript 项目服务配置
+
+类型感知规则使用 `projectService: true`。每个被检查的 `.ts` 文件必须出现在 `tsconfig.json` 的 `include` 或 `files` 中。文件未被任何 tsconfig 覆盖时，ESLint 报 `was not found by the project service. Consider either including it in the tsconfig.json or including it in allowDefaultProject.`
+优先把文件路径加入覆盖它的 `tsconfig.json`。
+
+`StyleOptions.tsconfigRootDir` 指定包含 `tsconfig.json` 的根目录。用 `createNodeConfig` 传给消费者配置。
+
+```js
+import { createNodeConfig } from 'lint-style/node'
+
+export default [
+  ...createNodeConfig({
+    tsconfigRootDir: import.meta.dirname,
+  }),
+]
+```
+
+不能加入 tsconfig 的文件使用 `allowDefaultProject`。在消费者的 `eslint.config.js` 中给这些文件加一条覆盖配置。
+
+```js
+import { createNodeConfig } from 'lint-style/node'
+
+export default [
+  ...createNodeConfig(),
+  {
+    files: ['examples/*.ts'],
+    languageOptions: {
+      parserOptions: {
+        projectService: {
+          allowDefaultProject: ['examples/*.ts'],
+        },
+      },
+    },
+  },
+]
+```
+
+`@typescript-eslint/strict-boolean-expressions` 要求条件表达式使用布尔值。字符串条件报错。
+
+改前
+```ts
+if (text) {}
+```
+
+改后
+```ts
+if (text.length > 0) {}
+```
+
 ## 脚本
 
 ```bash
