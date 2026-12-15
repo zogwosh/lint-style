@@ -4,28 +4,14 @@ import tseslint from 'typescript-eslint'
 import {
   ALL_FILES,
   PACKAGE_VERSION,
-  TS_FILES,
   type LintStylePlugin,
   type StyleOptions,
 } from './types.js'
 
 export const commonRules: Record<string, Rule.RuleModule> = {}
 
-function filterTsFiles(files: string[]): string[] {
-  return files.filter((pattern) => {
-    if (pattern.endsWith('.js') || pattern.endsWith('.mjs') || pattern.endsWith('.cjs') || pattern.endsWith('.jsx')) {
-      return false
-    }
-    return true
-  })
-}
-
 export function createCommonConfig(options: StyleOptions = {}): Linter.Config[] {
   const { files = ALL_FILES, tsconfigRootDir, rules } = options
-  let tsFiles = TS_FILES
-  if (options.files !== undefined) {
-    tsFiles = filterTsFiles(options.files)
-  }
 
   const parserOptions: Record<string, unknown> = {
     projectService: true,
@@ -151,55 +137,54 @@ export function createCommonConfig(options: StyleOptions = {}): Linter.Config[] 
     },
   ]
 
-  if (tsFiles.length > 0) {
-    configs.push({
-      name: 'lint-style/common/typescript',
-      files: tsFiles,
-      languageOptions: {
-        parser: tseslint.parser as Linter.Parser,
-        parserOptions,
-      },
-      plugins: {
-        '@typescript-eslint': tseslint.plugin as ESLint.Plugin,
-      },
-      rules: {
-        '@typescript-eslint/consistent-type-imports': 'error',
-        '@typescript-eslint/no-floating-promises': 'error',
-        '@typescript-eslint/no-misused-promises': 'error',
-        '@typescript-eslint/no-unnecessary-condition': 'error',
-        '@typescript-eslint/prefer-find': 'error',
-        '@typescript-eslint/prefer-for-of': 'error',
-        '@typescript-eslint/prefer-includes': 'error',
-        '@typescript-eslint/prefer-nullish-coalescing': 'error',
-        '@typescript-eslint/prefer-optional-chain': 'error',
-        '@typescript-eslint/prefer-string-starts-ends-with': 'error',
-        '@typescript-eslint/strict-boolean-expressions': [
-          'error',
-          {
-            allowString: false,
-            allowNumber: false,
-            allowNullableObject: false,
-            allowNullableBoolean: false,
-            allowNullableString: false,
-            allowNullableNumber: false,
-            allowNullableEnum: false,
-            allowAny: false,
-          },
-        ],
-        '@typescript-eslint/switch-exhaustiveness-check': [
-          'error',
-          {
-            considerDefaultExhaustiveForUnions: false,
-            requireDefaultForNonUnion: true,
-          },
-        ],
-        'unicorn/no-for-loop': 'off',
-        'unicorn/prefer-array-find': 'off',
-        'unicorn/prefer-includes': 'off',
-        'unicorn/prefer-string-starts-ends-with': 'off',
-      },
-    })
-  }
+  configs.push({
+    name: 'lint-style/common/typescript',
+    files,
+    ignores: ['**/*.js', '**/*.mjs', '**/*.cjs', '**/*.jsx'],
+    languageOptions: {
+      parser: tseslint.parser as Linter.Parser,
+      parserOptions,
+    },
+    plugins: {
+      '@typescript-eslint': tseslint.plugin as ESLint.Plugin,
+    },
+    rules: {
+      '@typescript-eslint/consistent-type-imports': 'error',
+      '@typescript-eslint/no-floating-promises': 'error',
+      '@typescript-eslint/no-misused-promises': 'error',
+      '@typescript-eslint/no-unnecessary-condition': 'error',
+      '@typescript-eslint/prefer-find': 'error',
+      '@typescript-eslint/prefer-for-of': 'error',
+      '@typescript-eslint/prefer-includes': 'error',
+      '@typescript-eslint/prefer-nullish-coalescing': 'error',
+      '@typescript-eslint/prefer-optional-chain': 'error',
+      '@typescript-eslint/prefer-string-starts-ends-with': 'error',
+      '@typescript-eslint/strict-boolean-expressions': [
+        'error',
+        {
+          allowString: false,
+          allowNumber: false,
+          allowNullableObject: false,
+          allowNullableBoolean: false,
+          allowNullableString: false,
+          allowNullableNumber: false,
+          allowNullableEnum: false,
+          allowAny: false,
+        },
+      ],
+      '@typescript-eslint/switch-exhaustiveness-check': [
+        'error',
+        {
+          considerDefaultExhaustiveForUnions: false,
+          requireDefaultForNonUnion: true,
+        },
+      ],
+      'unicorn/no-for-loop': 'off',
+      'unicorn/prefer-array-find': 'off',
+      'unicorn/prefer-includes': 'off',
+      'unicorn/prefer-string-starts-ends-with': 'off',
+    },
+  })
 
   if (rules !== undefined) {
     configs.push({

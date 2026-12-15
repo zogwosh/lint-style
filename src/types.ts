@@ -26,6 +26,5 @@ export interface LintStylePlugin extends ESLint.Plugin {
   }
 }
 
-export const TS_FILES = ['**/*.{ts,mts,cts,tsx}']
 export const ALL_FILES = ['**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}']
 export const PACKAGE_VERSION = '1.0.0'

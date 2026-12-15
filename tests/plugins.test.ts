@@ -127,6 +127,17 @@ describe('lint-style plugins', () => {
     ])
   })
 
+  it('does not apply TypeScript rules to JS files matched by a mixed glob', async () => {
+    const config = createCommonConfig({ files: ['src/**/*.{js,ts}'] })
+    const code = 'export function check(text = "") { if (text) {} }\n'
+
+    const jsRes = await lintText(code, config, 'src/mixed.js')
+    expect(jsRes.messages.map((m) => m.ruleId)).toEqual([])
+
+    const tsRes = await lintText(code, config, 'src/index.ts')
+    expect(tsRes.messages.map((m) => m.ruleId)).toEqual(['@typescript-eslint/strict-boolean-expressions'])
+  })
+
   it('enforces exhaustive switch branches, default-case-last, and no-fallthrough', async () => {
     const tsFilePath = 'src/index.ts'
 
