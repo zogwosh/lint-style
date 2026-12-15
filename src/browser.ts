@@ -1,5 +1,5 @@
 import type { Linter } from 'eslint'
-import { commonRules, createCommonConfig } from './common.js'
+import { createCommonConfig } from './common.js'
 import {
   ALL_FILES,
   PACKAGE_VERSION,
@@ -79,9 +79,6 @@ export const browserPlugin: LintStylePlugin = {
   meta: {
     name: 'lint-style/browser',
     version: PACKAGE_VERSION,
-  },
-  rules: {
-    ...commonRules,
   },
   configs: {
     recommended: createBrowserConfig(),

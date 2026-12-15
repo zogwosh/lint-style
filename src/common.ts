@@ -1,4 +1,4 @@
-import type { ESLint, Linter, Rule } from 'eslint'
+import type { ESLint, Linter } from 'eslint'
 import eslintPluginUnicorn from 'eslint-plugin-unicorn'
 import tseslint from 'typescript-eslint'
 import {
@@ -7,8 +7,6 @@ import {
   type LintStylePlugin,
   type StyleOptions,
 } from './types.js'
-
-export const commonRules: Record<string, Rule.RuleModule> = {}
 
 export function createCommonConfig(options: StyleOptions = {}): Linter.Config[] {
   const { files = ALL_FILES, tsconfigRootDir, rules } = options
@@ -202,7 +200,6 @@ export const commonPlugin: LintStylePlugin = {
     name: 'lint-style/common',
     version: PACKAGE_VERSION,
   },
-  rules: commonRules,
   configs: {
     recommended: createCommonConfig(),
   },

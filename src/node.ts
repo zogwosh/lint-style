@@ -1,5 +1,5 @@
 import type { Linter } from 'eslint'
-import { commonRules, createCommonConfig } from './common.js'
+import { createCommonConfig } from './common.js'
 import {
   ALL_FILES,
   PACKAGE_VERSION,
@@ -48,9 +48,6 @@ export const nodePlugin: LintStylePlugin = {
   meta: {
     name: 'lint-style/node',
     version: PACKAGE_VERSION,
-  },
-  rules: {
-    ...commonRules,
   },
   configs: {
     recommended: createNodeConfig(),

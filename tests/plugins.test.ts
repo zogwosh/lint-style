@@ -3,7 +3,11 @@ import { defineConfig } from 'eslint/config'
 import { describe, expect, it } from 'vitest'
 import browserPlugin, { createBrowserConfig } from '../src/browser.js'
 import commonPlugin, { createCommonConfig } from '../src/common.js'
-import rootExports from '../src/index.js'
+import rootExports, {
+  browserPlugin as namedBrowserPlugin,
+  commonPlugin as namedCommonPlugin,
+  nodePlugin as namedNodePlugin,
+} from '../src/index.js'
 import nodePlugin, { createNodeConfig } from '../src/node.js'
 
 async function lintText(
@@ -30,9 +34,12 @@ describe('lint-style plugins', () => {
     expect(rootExports.common).toBe(commonPlugin)
     expect(rootExports.node).toBe(nodePlugin)
     expect(rootExports.browser).toBe(browserPlugin)
+    expect(rootExports.common).toBe(namedCommonPlugin)
+    expect(rootExports.node).toBe(namedNodePlugin)
+    expect(rootExports.browser).toBe(namedBrowserPlugin)
 
     for (const plugin of [commonPlugin, nodePlugin, browserPlugin]) {
-      expect(plugin.rules).toEqual({})
+      expect('rules' in plugin).toBe(false)
       expect(Array.isArray(plugin.configs.recommended)).toBe(true)
     }
   })

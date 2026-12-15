@@ -1,4 +1,4 @@
-import type { ESLint, Linter, Rule } from 'eslint'
+import type { ESLint, Linter } from 'eslint'
 
 export interface StyleOptions {
   /**
@@ -20,7 +20,6 @@ export interface LintStylePlugin extends ESLint.Plugin {
     name: string
     version: string
   }
-  rules: Record<string, Rule.RuleModule>
   configs: {
     recommended: Linter.Config[]
   }
