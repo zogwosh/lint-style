@@ -1,7 +1,10 @@
 {
-  "name": "lint-style",
-  "version": "1.0.0",
-  "description": "ESLint v10 flat config plugin with empty common, Node.js, and browser entry points",
+  "name": "@newzogwosh/lintstyle",
+  "version": "1.0.1",
+  "description": "Strongly typed ESLint v10 flat config for common, Node.js, and browser projects",
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -48,11 +51,11 @@
     "eslint": "^10.0.0"
   },
   "dependencies": {
-    "typescript-eslint": "^8.74.0"
+    "typescript-eslint": "^8.76.0"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
-    "eslint": "^10.16.0",
-    "typescript": "^5.9.3"
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "typescript": "^6.0.3"
   }
 }

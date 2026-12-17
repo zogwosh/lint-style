@@ -2,13 +2,16 @@ import type { Linter } from 'eslint'
 import { commonRules, createCommonConfig } from './common.js'
 import {
   ALL_FILES,
+  cloneRules,
   PACKAGE_VERSION,
   type LintStylePlugin,
   type StyleOptions,
 } from './types.js'
 
 export function createNodeConfig(options: StyleOptions = {}): Linter.Config[] {
-  const { files = ALL_FILES, tsconfigRootDir, rules } = options
+  const files: (string | string[])[] = [...(options.files ?? ALL_FILES)]
+  const tsconfigRootDir: string | undefined = options.tsconfigRootDir
+  const rules: Linter.RulesRecord | undefined = cloneRules(options.rules)
 
   const configs: Linter.Config[] = [
     ...createCommonConfig({ files: options.files, tsconfigRootDir }),
